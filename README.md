@@ -1,69 +1,37 @@
-Smart Grievance Management System
-Overview
+# Smart Grievance Management System
 
-The Smart Grievance Management System is a web application that allows students to submit complaints digitally. The system analyzes the complaint using NLP techniques like classification and sentiment analysis, then automatically routes it to the correct department for faster resolution.
+An AI-assisted university grievance management prototype that routes student complaints to relevant departments and supports resolution tracking.
 
-It improves transparency, tracking, and efficiency in university grievance handling.
+## Features
+- Student complaint submission and status tracking.
+- Pretrained Hugging Face sentiment analysis and GPT-3.5 Turbo API integration.
+- Complaint classification across six departments and three priority levels.
+- Priority-based service-level agreement (SLA) deadlines.
+- Duplicate complaint checking, escalation and email notification workflows.
+- Authority dashboard and administrative statistics.
 
-Technology Stack
+## Technology stack
+React, Axios, Python, Flask, REST APIs, Hugging Face Transformers and OpenAI API. The current backend stores records in in-memory Python data structures.
 
-Frontend
+## Workflow
+Student submits complaint → Flask API → sentiment analysis and LLM classification → department and priority assignment → SLA calculation → authority review and status updates.
 
-React.js
+## Repository structure
+- `backend/app.py`: Flask API and application workflows.
+- `backend/classifier.py`: complaint classification integration.
+- `backend/sentiment.py`: sentiment analysis.
+- `backend/database.py`: in-memory storage.
+- `frontend/`: React student and authority interfaces.
 
-Axios
+## Local development
+Set up a Python virtual environment and install the backend dependencies, including Flask and the AI integration libraries. Configure API credentials securely using local environment variables or adapt the configuration to read them. Start the Flask backend and install the frontend dependencies with npm from the frontend project directory; use the start script defined in its package configuration.
 
-Backend
+## Limitations
+- Uses pretrained models and external LLM APIs; no custom Transformer training is claimed.
+- In-memory records are lost when the backend restarts.
+- AI classifications require human review, especially for urgent complaints.
+- Authentication, authorization, persistent storage and secure secret management need further work before production deployment.
+- Do not submit sensitive student information to external APIs without appropriate safeguards.
 
-Python
-
-Flask
-
-AI/NLP
-
-Complaint classification
-
-Sentiment analysis
-
-Storage
-
-Simple database / in-memory storage.
-
-Architecture
-backend
- ├─ app.py
- ├─ classifier.py
- ├─ sentiment.py
- └─ database.py
-
-frontend
- ├─ api.js
- ├─ StudentDashboard.jsx
- └─ AuthorityDashboard.jsx
-Workflow
-
-Student submits a complaint.
-
-Backend receives the complaint.
-
-NLP performs classification and sentiment analysis.
-
-Complaint is routed to the correct department.
-
-Authority views complaint in dashboard.
-
-Authority updates status until resolution.
-
-User Roles
-
-Student
-
-Submit complaints
-
-Track status
-
-Authority/Admin
-
-View complaints
-
-Update resolution status
+## Author
+Shre Harini AK
